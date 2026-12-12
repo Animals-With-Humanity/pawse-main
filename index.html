@@ -865,7 +865,7 @@
       });
     });
 
-    const PAWSE_FORM_SUBMIT_URL ="https://script.google.com/macros/s/AKfycbyrOToxYbRCQVyywndchjMOZgi_TxxF7qvmcYNrtoYeB3ocRI4IzCFna3ustZmwwPi1/exec";
+    const PAWSE_FORM_SUBMIT_URL ="https://script.google.com/macros/s/AKfycbwckb-88jhZyQf9WQC8gGmDSBrI1eGYtlawBDD7KIzqfCtG6zJXYRb-1OV9OtPYqXPa/exec";
 
     function labelize(key) {
       return key.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase());
@@ -912,6 +912,8 @@
       form.classList.add("hidden");
       if (state === "saved" && data.formType === "waitlist") {
         success.innerHTML = `<p class="text-2xl font-extrabold">You're on the list.</p><p class="mt-2 text-gray-600">We'll WhatsApp you when tickets open.</p>`;
+      } else if (state === "saved" && data.formType === "volunteerreopen") {
+        success.innerHTML = `<p class="text-2xl font-extrabold">Request noted.</p><p class="mt-2 text-gray-600">If enough people ask, we will open volunteer registration again. Until then, please keep checking our latest news.</p>`;
       } else if (state === "saved") {
         success.innerHTML = `<p class="text-2xl font-extrabold">Received.</p><p class="mt-2 text-gray-600">Your ${kindLabel} is saved with the Pawse team. We will get back to you soon.</p>
           <button type="button" class="mt-5 text-sm font-bold text-paw-purple" data-another>Send another</button>`;
