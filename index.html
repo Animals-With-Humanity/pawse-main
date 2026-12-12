@@ -365,7 +365,7 @@
           <a href="#experience" class="inline-flex items-center gap-2 rounded-full bg-paw-lime px-6 py-3 font-bold text-brand-dark shadow-lg hover:-translate-y-0.5 transition">See what's on <i data-lucide="arrow-down" class="w-4 h-4"></i></a>
           <a href="#desk" data-open-form="stall" class="inline-flex items-center rounded-full bg-white px-6 py-3 font-bold text-paw-purple hover:-translate-y-0.5 transition">Book a stall</a>
           <a href="#desk" data-open-form="sponsor" class="inline-flex items-center rounded-full border border-white/50 px-6 py-3 font-bold text-white hover:bg-white/10 transition">Become a sponsor</a>
-          <a href="#desk" data-open-form="volunteer" class="inline-flex items-center rounded-full bg-white px-6 py-3 font-bold text-paw-blue hover:-translate-y-0.5 transition">Become a volunteer</a>
+          <a href="#desk" data-open-form="volunteer" class="inline-flex items-center rounded-full bg-white px-6 py-3 font-bold text-paw-blue hover:-translate-y-0.5 transition">Volunteer registration</a>
         </div>
       </div>
 
@@ -557,8 +557,8 @@
           </article>
           <article class="pop reveal rounded-3xl bg-paw-lemon p-7 flex flex-col">
             <h3 class="text-2xl font-extrabold">Volunteer with us</h3>
-            <p class="mt-3 leading-relaxed">45+ days from 12 Dec to 21 Feb. Pick a skill you can bring - and volunteers receive a certificate.</p>
-            <button type="button" data-open-form="volunteer" class="mt-6 inline-flex w-fit rounded-full bg-brand-dark px-5 py-2.5 font-bold text-paw-lemon">Apply to volunteer</button>
+            <p class="mt-3 leading-relaxed">Volunteer registration is closed for this round. If you missed it, leave your name and number and ask us to open the form again.</p>
+            <button type="button" data-open-form="volunteer" class="mt-6 inline-flex w-fit rounded-full bg-brand-dark px-5 py-2.5 font-bold text-paw-lemon">Request to reopen</button>
           </article>
           <article class="pop reveal rounded-3xl bg-white border-2 border-purple-100 p-7 flex flex-col sm:col-span-2 lg:col-span-1">
             <h3 class="text-2xl font-extrabold">Share what you felt</h3>
@@ -767,36 +767,20 @@
           </div>
 
           <div id="panel-volunteer" class="form-panel" role="tabpanel" aria-labelledby="tab-volunteer" hidden>
-            <form id="form-volunteer" data-kind="Volunteer" data-form-type="volunteer" novalidate>
-              <p class="text-sm text-gray-600 mb-4">Volunteering runs for <strong>45+ days</strong>, from <strong>2 January</strong> to <strong>21 February</strong>. Volunteers who complete the period receive a <strong>certificate</strong>.</p>
-              <div class="grid sm:grid-cols-2 gap-4">
-                <label class="block text-sm font-semibold">Your name
-                  <input class="paw-input mt-1" name="name" required autocomplete="name" />
+            <form id="form-volunteer" data-kind="Volunteer reopen" data-form-type="volunteerreopen" novalidate>
+              <p class="text-lg font-extrabold text-paw-magenta">Volunteer registration is closed.</p>
+              <p class="mt-3 text-sm text-gray-600 leading-relaxed">Thank you for wanting to volunteer with Pawse. Applications for this round are no longer being accepted.</p>
+              <p class="mt-3 text-sm text-gray-600 leading-relaxed">If you missed the chance to register, please keep checking our latest news. We will share an update there if the form opens again.</p>
+              <p class="mt-3 text-sm text-gray-600 leading-relaxed">You may also leave your name and phone number below to request that we reopen it. If we receive enough requests, we will open volunteer registration again.</p>
+              <div class="grid sm:grid-cols-2 gap-4 mt-5">
+                <label class="block text-sm font-semibold" for="volunteer-reopen-name">Your name
+                  <input id="volunteer-reopen-name" class="paw-input mt-1" name="name" required autocomplete="name" />
                 </label>
-                <label class="block text-sm font-semibold">Email
-                  <input class="paw-input mt-1" type="email" name="email" required autocomplete="email" />
-                </label>
-                <label class="block text-sm font-semibold">Phone
-                  <input class="paw-input mt-1" type="tel" name="phone" required autocomplete="tel" />
-                </label>
-                <label class="block text-sm font-semibold">City
-                  <input class="paw-input mt-1" name="city" required autocomplete="address-level2" />
+                <label class="block text-sm font-semibold" for="volunteer-reopen-phone">Phone number
+                  <input id="volunteer-reopen-phone" class="paw-input mt-1" name="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="10-digit mobile" pattern="(\+91[ \-]?)?[6-9][0-9]{9}" title="10-digit Indian mobile, with or without +91" />
                 </label>
               </div>
-              <label class="block text-sm font-semibold mt-4">What are you good at?
-                <select class="paw-select mt-1" name="volunteerCategory" required>
-                  <option value="">Choose the skill that fits you</option>
-                  <option value="Communication">Communication - talking to people, writing, social media, spreading the word (etc.)</option>
-                  <option value="Logistics & management">Logistics &amp; management - planning, operations, keeping things running (etc.)</option>
-                  <option value="Artistic">Artistic - drawing, painting, decoration, visual work (etc.)</option>
-                  <option value="Coordination">Coordination - stall / team coordination, bringing people together (etc.)</option>
-                  <option value="Others">Others - tell us in the experience box below (etc.)</option>
-                </select>
-              </label>
-              <label class="block text-sm font-semibold mt-4">Prior experience
-                <textarea class="paw-area mt-1" name="priorExperience" placeholder="Mention any relevant experience, even if brief."></textarea>
-              </label>
-              <button class="mt-6 rounded-full bg-paw-blue px-6 py-3 font-bold text-white hover:bg-paw-purple transition" type="submit">Apply to volunteer</button>
+              <button class="mt-6 rounded-full bg-paw-blue px-6 py-3 font-bold text-white hover:bg-paw-purple transition" type="submit">Request to reopen</button>
             </form>
             <div class="success hidden" data-success-for="form-volunteer"></div>
           </div>
@@ -820,7 +804,7 @@
           <li><a class="hover:text-paw-purple" href="#glimpses">Glimpses</a></li>
           <li><a class="hover:text-paw-purple" href="#editions">Past editions</a></li>
           <li><a class="hover:text-paw-purple" href="#sponsors">Sponsors</a></li>
-          <li><a class="hover:text-paw-purple" href="#desk" data-open-form="volunteer">Become a volunteer</a></li>
+          <li><a class="hover:text-paw-purple" href="#desk" data-open-form="volunteer">Volunteer registration</a></li>
           <li><a class="hover:text-paw-purple" href="#desk" data-open-form="stall">Book a stall</a></li>
           <li><a class="hover:text-paw-purple" href="https://awhbharat.org/">AWH home</a></li>
         </ul>
