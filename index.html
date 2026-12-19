@@ -3,10 +3,10 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Pawse | Paws, People, Planet | Animals With Humanity</title>
   <meta name="description"
-    content="Pawse is Animals With Humanity's paw-friendly green festival in Bhopal. Tickets out soon. Adoption, vegan food, sustainable shops, workshops, and live music. Sponsor, book a stall, or share feedback." />
+    content="Pawse is Animals With Humanity's paw-friendly green festival in Bhopal. Tickets are out. Adoption, vegan food, sustainable shops, workshops, and live music. Sponsor, book a stall, or share feedback." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://awhbharat.org/pawse" />
   <link rel="icon" href="assets/images/logo.png" type="image/png" />
@@ -214,8 +214,26 @@
     .ticket{--r:11px;position:relative;display:inline-flex;align-items:stretch;background:#bef521;color:#1f2937;transform:rotate(-2deg);
       -webkit-mask:radial-gradient(var(--r) at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(var(--r) at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
       mask:radial-gradient(var(--r) at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(var(--r) at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
-    button.ticket{appearance:none;border:0;padding:0;font:inherit;cursor:pointer;text-align:left}
-    button.ticket:hover{transform:rotate(-2deg) translateY(-2px)}
+    a.ticket,button.ticket{appearance:none;border:0;padding:0;font:inherit;cursor:pointer;text-align:left;text-decoration:none;color:inherit}
+    button.ticket.ticket-hero{--r:16px;transform:none;filter:drop-shadow(0 12px 18px rgba(0,0,0,.18))}
+    button.ticket.ticket-hero:hover{transform:translateY(-3px)}
+    .ticket-hero .ticket-stub{padding:1.15rem 1.35rem 1.15rem 1.9rem}
+    .ticket-hero .ticket-stub svg{width:2.15rem;height:2.15rem}
+    .ticket-hero .ticket-main{padding:1.05rem 2.5rem 1.05rem 4.4rem;min-width:min(480px,88vw)}
+    .ticket-hero .ticket-kicker{font-size:.9rem;letter-spacing:.03em}
+    .ticket-hero .ticket-title{font-size:clamp(1.7rem,2.6vw,2.15rem);line-height:1.05}
+    a.ticket:hover,button.ticket:hover{transform:rotate(-2deg) translateY(-2px)}
+    .ticket-launch{position:relative;display:flex;width:100%;justify-content:center;isolation:isolate}
+    .ticket-pop{display:inline-block;transform-origin:50% 60%;animation:ticketPop .9s cubic-bezier(.2,.85,.2,1) .4s both}
+    @keyframes ticketPop{0%{transform:scale(.55) rotate(-8deg)}58%{transform:scale(1.08) rotate(3deg)}100%{transform:none}}
+    .ticket-launch::before{content:"";position:absolute;left:50%;top:46%;width:160%;height:200%;transform:translate(-50%,-50%) scale(.55);background:radial-gradient(closest-side,rgba(190,245,33,.75),rgba(240,2,129,.2) 42%,transparent 70%);pointer-events:none;z-index:0;animation:ticketHalo 1.5s ease-out .35s 2 both}
+    @keyframes ticketHalo{0%{opacity:0;transform:translate(-50%,-50%) scale(.45)}32%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.2)}}
+    .ticket-confetti{position:absolute;left:50%;top:58%;width:min(100vw,760px);height:360px;transform:translate(-50%,-46%);pointer-events:none;z-index:6}
+    .ticket-bits{position:absolute;left:50%;top:42%;width:0;height:0;z-index:6;pointer-events:none}
+    .ticket-bits i{position:absolute;left:0;top:0;width:12px;height:18px;border-radius:2px;background:var(--c);opacity:0;animation:bit 2.15s cubic-bezier(.15,.7,.2,1) var(--d) forwards}
+    .ticket-bits i.round{width:13px;height:13px;border-radius:99px}
+    @keyframes bit{0%{opacity:1;transform:translate(0,8px) rotate(0) scale(.6)}18%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.85)}}
+    .ticket-launch .ticket{position:relative;z-index:5}
     .ticket-stub{padding:.7rem 1rem .7rem 1.5rem;border-right:2px dashed rgba(31,41,55,.45);display:grid;place-items:center;font-weight:800}
     .ticket-main{padding:.6rem 1.6rem .6rem 1.1rem;text-align:left}
     .live-dot{display:inline-block;width:9px;height:9px;border-radius:99px;background:#f00281;animation:blink 1.4s ease-in-out infinite}
@@ -279,10 +297,72 @@
     dialog.desk::backdrop{background:rgba(31,18,60,.62);backdrop-filter:blur(3px)}
     dialog.desk[open]{animation:dlg .35s cubic-bezier(.2,.8,.2,1)}
     @keyframes dlg{from{opacity:0;transform:translateY(24px) scale(.97)}}
+    .join-menu{position:absolute;right:0;top:calc(100% + 14px);width:min(340px,78vw);background:#fff;border-radius:20px;box-shadow:0 22px 50px rgba(31,41,55,.18);border:1px solid #efe8f6;padding:8px;z-index:70}
+    .join-item{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:0;background:transparent;border-radius:14px;padding:10px 10px;cursor:pointer;color:#1f2937}
+    .join-item:hover,.join-item:focus-visible{background:#f7f2fb;outline:none}
+    .join-ico{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none}
+    .ticket-sticky{--r:13px;position:fixed;left:10px;right:10px;bottom:calc(var(--ticket-bottom,12px) + env(safe-area-inset-bottom,0px));z-index:80;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#bef521;color:#1f2937;border:0;padding:14px 22px 14px 16px;font:inherit;font-weight:800;box-shadow:0 12px 28px rgba(0,0,0,.22);cursor:pointer;
+      -webkit-mask:radial-gradient(var(--r) at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(var(--r) at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
+      mask:radial-gradient(var(--r) at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(var(--r) at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+    .ticket-sticky-main{display:flex;align-items:center;gap:12px;text-align:left}
+    .ticket-sticky-main svg{width:1.55rem;height:1.55rem;flex:none}
+    .ticket-sticky-title{display:block;font-size:1.15rem;line-height:1.1}
+    .ticket-sticky small{display:block;font-weight:700;font-size:.82rem;opacity:.75;margin-top:2px}
+    .ticket-sticky-arrow{font-size:1.45rem;line-height:1;flex:none}
+    @media(min-width:1024px){.ticket-sticky{display:none}}
+    body.bk-checkout .ticket-sticky{display:none}
+    @media(max-width:1023px){body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}#ticket-launch{display:none}.pup-canvas,.pup-bubble,.pup-toggle,.pup-heart,.fr-canvas,.fr-hit,.fr-bubble,.fr-toggle,.fr-pop{display:none!important}}
+    dialog.booking-dlg{width:min(460px,calc(100vw - 16px));height:min(92dvh,860px);max-height:min(92dvh,860px);padding:0;background:#fff;flex-direction:column;overflow:hidden}
+    dialog.booking-dlg:not([open]){display:none}
+    dialog.booking-dlg[open]{display:flex}
+    .bk-head{display:flex;align-items:flex-start;gap:8px;padding:14px 14px 8px}
+    .bk-head h2{font-size:1.15rem;font-weight:800;text-align:center}
+    .bk-event{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6b7280;text-align:center}
+    .bk-iconbtn{width:36px;height:36px;border:0;border-radius:999px;background:#f4eef9;font-weight:800;cursor:pointer;flex:none}
+    .bk-progress{padding:0 18px 10px}
+    .bk-step{font-size:.78rem;font-weight:700;color:#6b7280}
+    .bk-bar{height:4px;border-radius:99px;background:#efe6f6;margin-top:6px;overflow:hidden}
+    .bk-bar i{display:block;height:100%;width:33%;background:#7a27a9;border-radius:99px}
+    .bk-body{overflow:auto;flex:1;padding:4px 16px 16px}
+    .bk-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #efe8f6;background:#fff}
+    .bk-next{border:0;border-radius:999px;background:#7a27a9;color:#fff;font-weight:800;padding:.75rem 1.2rem;min-width:148px;cursor:pointer}
+    .bk-next:disabled{background:#e5e7eb;color:#9ca3af;cursor:not-allowed}
+    .bk-kicker{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#7a27a9;margin:12px 0 8px}
+    .bk-add{display:block;width:100%;margin-top:8px;padding:.75rem 1rem;border-radius:12px;border:1.5px dashed rgba(122,39,169,.45);background:rgba(122,39,169,.06);color:#7a27a9;font:inherit;font-size:.82rem;font-weight:700;text-align:center;cursor:pointer}
+    .bk-add:disabled{opacity:.45;cursor:not-allowed}
+    .bk-pass{border:1.5px solid #efe6f6;border-radius:16px;padding:12px;margin-bottom:10px;background:#fff}
+    .bk-pass[aria-pressed="true"]{border-color:#7a27a9;background:#faf6fd}
+    .bk-qty{display:inline-flex;align-items:center;border:1.5px solid #e7dff3;border-radius:10px;overflow:hidden}
+    .bk-qty button{width:34px;height:34px;border:0;background:#fff;font-size:1.1rem;cursor:pointer}
+    .bk-qty span{min-width:24px;text-align:center;font-weight:800}
+    .bk-err{color:#dc2626;font-size:.8rem;font-weight:600;min-height:1em}
+    .bk-line{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:.92rem}
+    .bk-card{border:1px solid #efe6f6;border-radius:16px;padding:12px;margin-bottom:10px}
+    .bk-edit{background:none;border:0;color:#7a27a9;font-weight:800;cursor:pointer}
+    .bk-sum{background:#fff7f2;border-radius:16px;padding:12px}
+    dialog.bk-terms-modal{border:0;padding:0;margin:auto;width:min(460px,calc(100vw - 28px));height:fit-content;max-height:min(88dvh,760px);background:#fff;color:#1f2937;border-radius:22px;overflow:hidden}
+    dialog.bk-terms-modal[open]{display:flex;flex-direction:column}
+    dialog.bk-terms-modal::backdrop{background:rgba(18,8,28,.72)}
+    .bk-terms-head{padding:1.15rem 1.35rem .85rem;border-bottom:1px solid rgba(0,0,0,.08)}
+    .bk-terms-head h2{margin:0 0 .35rem;font-size:1.15rem;font-weight:800}
+    .bk-terms-head p{margin:0;font-size:.88rem;line-height:1.5;color:#4b5563}
+    .bk-terms-body{overflow:auto;padding:.25rem 1.35rem 1rem;flex:1}
+    .bk-terms-body .terms-point{border-bottom:1px solid rgba(0,0,0,.07);padding:.85rem 0}
+    .bk-terms-body .terms-point:last-child{border-bottom:0}
+    .bk-terms-body .terms-point-title{font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#7a27a9;margin:0 0 .3rem}
+    .bk-terms-body .terms-point-summary{font-size:.92rem;line-height:1.5;color:#1f2937;margin:0}
+    .bk-terms-body .terms-point-detail{display:none;font-size:.86rem;line-height:1.6;color:#4b5563;margin:.6rem 0 0}
+    .bk-terms-body .terms-point.open .terms-point-detail{display:block}
+    .bk-terms-body .terms-read-more{margin-top:.4rem;padding:0;border:0;background:none;font-size:.8rem;font-weight:700;color:#7a27a9;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+    .bk-terms-foot{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:flex-end;padding:.9rem 1.2rem 1.1rem;border-top:1px solid rgba(0,0,0,.08);background:#fafafa}
+    .bk-terms-close{padding:.65rem 1.1rem;border-radius:10px;border:1px solid rgba(0,0,0,.12);background:#fff;font-weight:600;cursor:pointer}
+    .bk-terms-agree{padding:.65rem 1.15rem;border-radius:10px;border:0;background:#7a27a9;color:#fff;font-weight:700;cursor:pointer}
+    .otp-digit{width:44px;height:52px;text-align:center;font-size:1.4rem;font-weight:800;border-radius:12px;border:1.5px solid #e7dff3}
+    .otp-digit:focus{outline:none;border-color:#7a27a9;box-shadow:0 0 0 3px rgba(122,39,169,.18)}
     /* closing */
     .arch{overflow:hidden}
     .cause-h{font-weight:800;line-height:1;letter-spacing:-.02em;color:#f00281}
-    @media (prefers-reduced-motion:reduce){.nimbu,.live-dot,.stage img,.flag{animation:none!important}}
+    @media (prefers-reduced-motion:reduce){.nimbu,.live-dot,.stage img,.flag,.ticket-pop,.ticket-launch::before,.ticket-bits i{animation:none!important}.ticket-confetti,.ticket-bits{display:none}}
 </style>
 </head>
 
@@ -299,16 +379,35 @@
             <span class="text-[10px] font-bold text-paw-purple uppercase tracking-widest mt-0.5">Animals With Humanity</span>
           </span>
         </a>
-        <div class="hidden lg:flex items-center gap-7">
+        <div class="hidden lg:flex items-center gap-6">
           <a href="#about" class="font-semibold text-gray-600 hover:text-paw-purple transition">About</a>
           <a href="#experience" class="font-semibold text-gray-600 hover:text-paw-purple transition">What's on</a>
           <a href="#glimpses" class="font-semibold text-gray-600 hover:text-paw-purple transition">Glimpses</a>
-          <a href="#editions" class="font-semibold text-gray-600 hover:text-paw-purple transition">Editions</a>
-          <a href="#sponsors" class="font-semibold text-gray-600 hover:text-paw-purple transition">Sponsors</a>
-          <a href="#media" class="font-semibold text-gray-600 hover:text-paw-purple transition">Media</a>
-          <a href="#desk" data-open-form="feedback" class="font-semibold text-gray-600 hover:text-paw-purple transition">Feedback</a>
-          <a href="#desk" data-open-form="stall" class="font-semibold text-paw-magenta hover:text-paw-purple transition">Book a stall</a>
-          <a href="#desk" data-open-form="sponsor" class="inline-flex items-center px-5 py-2.5 bg-paw-lime text-brand-dark font-bold rounded-full shadow-md hover:shadow-lg hover:-translate-y-0.5 transition">Sponsor Pawse</a>
+          <div class="relative" id="join-wrap">
+            <button type="button" id="join-btn" class="inline-flex items-center gap-1 font-semibold text-gray-600 hover:text-paw-purple transition" aria-expanded="false" aria-controls="join-menu">
+              Join the festival <i data-lucide="chevron-down" class="w-4 h-4"></i>
+            </button>
+            <div id="join-menu" class="join-menu hidden" role="menu">
+              <button type="button" class="join-item" role="menuitem" data-open-form="sponsor">
+                <span class="join-ico bg-paw-blue/15 text-paw-blue"><i data-lucide="badge-check" class="w-4 h-4"></i></span>
+                <span><span class="block font-extrabold">Sponsor</span><span class="block text-sm text-gray-500">Put your brand behind the cause</span></span>
+              </button>
+              <button type="button" class="join-item" role="menuitem" data-open-form="stall">
+                <span class="join-ico bg-paw-magenta/15 text-paw-magenta"><i data-lucide="store" class="w-4 h-4"></i></span>
+                <span><span class="block font-extrabold">Book a stall</span><span class="block text-sm text-gray-500">Food, paw products, activities, retail</span></span>
+              </button>
+              <button type="button" class="join-item" role="menuitem" data-open-form="volunteer">
+                <span class="join-ico bg-paw-lime text-brand-dark"><i data-lucide="sprout" class="w-4 h-4"></i></span>
+                <span><span class="block font-extrabold">Volunteer</span><span class="block text-sm text-gray-500">Registration is closed. Ask us to reopen it</span></span>
+              </button>
+              <button type="button" class="join-item" role="menuitem" data-open-form="feedback">
+                <span class="join-ico bg-paw-purple/15 text-paw-purple"><i data-lucide="message-circle" class="w-4 h-4"></i></span>
+                <span><span class="block font-extrabold">Feedback</span><span class="block text-sm text-gray-500">Tell us how Pawse felt</span></span>
+              </button>
+            </div>
+          </div>
+          <a href="my-tickets.html" class="inline-flex items-center gap-1.5 font-semibold text-gray-600 hover:text-paw-purple transition"><i data-lucide="ticket" class="w-4 h-4"></i> My tickets</a>
+          <button type="button" data-open-booking class="inline-flex items-center gap-2 px-5 py-2.5 bg-paw-lime text-brand-dark font-bold rounded-full shadow-md hover:shadow-lg hover:-translate-y-0.5 transition"><i data-lucide="ticket" class="w-4 h-4"></i> Book tickets</button>
         </div>
         <button id="menu-btn" class="lg:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
           <i data-lucide="menu" class="w-6 h-6"></i>
@@ -320,12 +419,12 @@
         <a href="#about" class="px-4 py-3 font-semibold rounded-lg hover:bg-paw-purple/10">About</a>
         <a href="#experience" class="px-4 py-3 font-semibold rounded-lg hover:bg-paw-purple/10">What's on</a>
         <a href="#glimpses" class="px-4 py-3 font-semibold rounded-lg hover:bg-paw-purple/10">Glimpses</a>
-        <a href="#editions" class="px-4 py-3 font-semibold rounded-lg hover:bg-paw-purple/10">Editions</a>
-        <a href="#sponsors" class="px-4 py-3 font-semibold rounded-lg hover:bg-paw-purple/10">Sponsors</a>
-        <a href="#media" class="px-4 py-3 font-semibold rounded-lg hover:bg-paw-purple/10">Media</a>
-        <a href="#desk" data-open-form="feedback" class="px-4 py-3 font-semibold rounded-lg hover:bg-paw-purple/10">Feedback</a>
-        <a href="#desk" data-open-form="stall" class="px-4 py-3 font-semibold text-paw-magenta rounded-lg hover:bg-pink-50">Book a stall</a>
-        <a href="#desk" data-open-form="sponsor" class="px-4 py-3 text-center font-bold rounded-lg bg-paw-lime">Sponsor Pawse</a>
+        <a href="my-tickets.html" class="px-4 py-3 font-semibold rounded-lg hover:bg-paw-purple/10">My tickets</a>
+        <p class="px-4 pt-3 text-xs font-extrabold tracking-widest text-paw-purple">JOIN THE FESTIVAL</p>
+        <button type="button" data-open-form="sponsor" class="join-item"><span class="join-ico bg-paw-blue/15 text-paw-blue"><i data-lucide="badge-check" class="w-4 h-4"></i></span><span><span class="block font-extrabold">Sponsor</span><span class="block text-sm text-gray-500">Put your brand behind the cause</span></span></button>
+        <button type="button" data-open-form="stall" class="join-item"><span class="join-ico bg-paw-magenta/15 text-paw-magenta"><i data-lucide="store" class="w-4 h-4"></i></span><span><span class="block font-extrabold">Book a stall</span><span class="block text-sm text-gray-500">Food, paw products, activities, retail</span></span></button>
+        <button type="button" data-open-form="volunteer" class="join-item"><span class="join-ico bg-paw-lime text-brand-dark"><i data-lucide="sprout" class="w-4 h-4"></i></span><span><span class="block font-extrabold">Volunteer</span><span class="block text-sm text-gray-500">Registration is closed. Ask us to reopen it</span></span></button>
+        <button type="button" data-open-form="feedback" class="join-item"><span class="join-ico bg-paw-purple/15 text-paw-purple"><i data-lucide="message-circle" class="w-4 h-4"></i></span><span><span class="block font-extrabold">Feedback</span><span class="block text-sm text-gray-500">Tell us how Pawse felt</span></span></button>
       </div>
     </div>
   </nav>
@@ -351,21 +450,43 @@
         <p class="rise d2 mt-4 text-lg sm:text-2xl font-semibold text-white/95">Central India's largest celebration of <span class="text-paw-lemon font-extrabold whitespace-nowrap">Paws · People · Planet</span></p>
         <p class="rise d2 mt-1 font-semibold text-white/80">An initiative by Animals With Humanity</p>
 
-        <div class="rise d3 mt-6">
-          <button type="button" id="notify-open" class="ticket" aria-haspopup="dialog">
-            <span class="ticket-stub"><i data-lucide="ticket" class="w-7 h-7"></i></span>
-            <span class="ticket-main">
-              <span class="flex items-center gap-2 text-xl font-extrabold leading-tight"><span class="live-dot" aria-hidden="true"></span>Tickets out soon</span>
-              <span class="text-sm font-bold underline decoration-2 underline-offset-2">Notify me</span>
-            </span>
-          </button>
+        <div class="rise d3 mt-6 ticket-launch" id="ticket-launch">
+          <canvas class="ticket-confetti" id="ticket-confetti" aria-hidden="true"></canvas>
+          <span class="ticket-bits" aria-hidden="true">
+            <i style="--x:-150px;--y:-70px;--r:240deg;--c:#bef521;--d:.32s"></i>
+            <i style="--x:-90px;--y:-120px;--r:-180deg;--c:#eeff66;--d:.4s"></i>
+            <i class="round" style="--x:-40px;--y:-140px;--r:90deg;--c:#f00281;--d:.36s"></i>
+            <i style="--x:20px;--y:-150px;--r:200deg;--c:#ffffff;--d:.48s"></i>
+            <i style="--x:80px;--y:-120px;--r:-220deg;--c:#ff8ad4;--d:.34s"></i>
+            <i class="round" style="--x:140px;--y:-80px;--r:160deg;--c:#bef521;--d:.44s"></i>
+            <i style="--x:170px;--y:-20px;--r:-140deg;--c:#eeff66;--d:.38s"></i>
+            <i style="--x:-170px;--y:-10px;--r:180deg;--c:#c084fc;--d:.5s"></i>
+            <i class="round" style="--x:-120px;--y:40px;--r:-90deg;--c:#ffffff;--d:.42s"></i>
+            <i style="--x:120px;--y:50px;--r:260deg;--c:#f00281;--d:.46s"></i>
+            <i style="--x:-60px;--y:-100px;--r:120deg;--c:#bef521;--d:.55s"></i>
+            <i class="round" style="--x:50px;--y:-110px;--r:-200deg;--c:#eeff66;--d:.52s"></i>
+            <i style="--x:-200px;--y:-50px;--r:140deg;--c:#ffffff;--d:.62s"></i>
+            <i style="--x:200px;--y:-40px;--r:-160deg;--c:#bef521;--d:.58s"></i>
+            <i class="round" style="--x:-20px;--y:-170px;--r:80deg;--c:#f00281;--d:.66s"></i>
+            <i style="--x:100px;--y:-160px;--r:210deg;--c:#c084fc;--d:.7s"></i>
+            <i style="--x:-110px;--y:-150px;--r:-130deg;--c:#eeff66;--d:.74s"></i>
+            <i class="round" style="--x:160px;--y:20px;--r:190deg;--c:#ff8ad4;--d:.6s"></i>
+            <i style="--x:-150px;--y:30px;--r:-210deg;--c:#bef521;--d:.68s"></i>
+            <i style="--x:30px;--y:70px;--r:150deg;--c:#ffffff;--d:.72s"></i>
+          </span>
+          <span class="ticket-pop">
+            <button type="button" class="ticket ticket-hero" data-open-booking>
+              <span class="ticket-stub text-black"><i data-lucide="ticket" class="w-7 h-7"></i></span>
+              <span class="ticket-main">
+                <span class="ticket-kicker block font-extrabold text-black/70">12-14 FEB · ENTRY FROM ₹100</span>
+                <span class="ticket-title flex items-center gap-3 font-extrabold text-black">Book your tickets <span aria-hidden="true">→</span></span>
+              </span>
+            </button>
+          </span>
         </div>
 
-        <div class="rise d4 mt-6 flex flex-wrap justify-center gap-3">
-          <a href="#experience" class="inline-flex items-center gap-2 rounded-full bg-paw-lime px-6 py-3 font-bold text-brand-dark shadow-lg hover:-translate-y-0.5 transition">See what's on <i data-lucide="arrow-down" class="w-4 h-4"></i></a>
-          <a href="#desk" data-open-form="stall" class="inline-flex items-center rounded-full bg-white px-6 py-3 font-bold text-paw-purple hover:-translate-y-0.5 transition">Book a stall</a>
-          <a href="#desk" data-open-form="sponsor" class="inline-flex items-center rounded-full border border-white/50 px-6 py-3 font-bold text-white hover:bg-white/10 transition">Become a sponsor</a>
-          <a href="#desk" data-open-form="volunteer" class="inline-flex items-center rounded-full bg-white px-6 py-3 font-bold text-paw-blue hover:-translate-y-0.5 transition">Volunteer registration</a>
+        <div class="rise d4 mt-5 flex flex-wrap justify-center">
+          <a href="#experience" class="inline-flex items-center gap-1.5 font-bold text-white hover:text-paw-lemon">See what's on <i data-lucide="arrow-down" class="w-4 h-4"></i></a>
         </div>
       </div>
 
@@ -804,6 +925,8 @@
           <li><a class="hover:text-paw-purple" href="#glimpses">Glimpses</a></li>
           <li><a class="hover:text-paw-purple" href="#editions">Past editions</a></li>
           <li><a class="hover:text-paw-purple" href="#sponsors">Sponsors</a></li>
+          <li><a class="hover:text-paw-purple" href="my-tickets.html">My tickets</a></li>
+          <li><button type="button" class="hover:text-paw-purple font-semibold" data-open-booking>Book tickets</button></li>
           <li><a class="hover:text-paw-purple" href="#desk" data-open-form="volunteer">Volunteer registration</a></li>
           <li><a class="hover:text-paw-purple" href="#desk" data-open-form="stall">Book a stall</a></li>
           <li><a class="hover:text-paw-purple" href="https://awhbharat.org/">AWH home</a></li>
@@ -821,6 +944,172 @@
     </div>
   </footer>
 
+  <button type="button" class="ticket-sticky lg:hidden" data-open-booking>
+    <span class="ticket-sticky-main">
+      <i data-lucide="ticket" aria-hidden="true"></i>
+      <span>
+        <span class="ticket-sticky-title">Book your tickets</span>
+        <small>Entry from ₹100</small>
+      </span>
+    </span>
+    <span class="ticket-sticky-arrow" aria-hidden="true">→</span>
+  </button>
+
+  <dialog id="booking" class="desk booking-dlg" aria-labelledby="bk-title">
+    <div class="bk-head">
+      <button type="button" class="bk-iconbtn" id="bk-back" aria-label="Back">←</button>
+      <div class="flex-1">
+        <h2 id="bk-title">Choose your passes</h2>
+        <p class="bk-event" id="bk-event-line">PAWSE · 12-14 February 2027 · Bhopal</p>
+      </div>
+      <button type="button" class="bk-iconbtn" id="bk-close" aria-label="Close booking">✕</button>
+    </div>
+    <div class="bk-progress">
+      <p class="bk-step" id="bk-step-label">Step 1 of 3 · Passes</p>
+      <div class="bk-bar" aria-hidden="true"><i id="bk-bar-fill"></i></div>
+    </div>
+    <div class="bk-body" id="bk-body">
+      <div id="bk-step-passes">
+        <p class="text-sm text-gray-600">Each pass has its own day. Add more if you are coming as a group.</p>
+        <p class="bk-err mt-2" id="bk-pass-err"></p>
+        <div id="bk-types-loading" class="py-8 text-center text-sm text-gray-500">Loading ticket options…</div>
+        <div id="bk-lines"></div>
+        <button type="button" id="bk-add-line" class="bk-add">+ Add another pass</button>
+        <p class="mt-1 text-center text-xs text-gray-400">Up to 5 pass lines · 10 tickets total per booking</p>
+        <p class="bk-kicker">Included</p>
+        <ul class="space-y-1.5 text-sm text-gray-600">
+          <li>✓ Paw-friendly zones &amp; adoption drives</li>
+          <li>✓ Vegan food &amp; sustainable stalls</li>
+          <li>✓ Music, games, workshops &amp; shopping</li>
+          <li>✓ Profit proceeds support animal rescue</li>
+        </ul>
+      </div>
+      <div id="bk-step-details" hidden>
+        <p class="bk-kicker">Your details</p>
+        <p class="text-sm text-gray-500 mb-3">Your tickets are sent here.</p>
+        <label class="block text-sm font-semibold">Full name
+          <input id="bk-name" class="paw-input mt-1" autocomplete="name" placeholder="Your full name" />
+        </label>
+        <p class="bk-err" id="bk-name-err"></p>
+        <label class="block text-sm font-semibold mt-3">Email address
+          <input id="bk-email" class="paw-input mt-1" type="email" autocomplete="email" placeholder="you@gmail.com" />
+        </label>
+        <p class="bk-err" id="bk-email-err"></p>
+        <label class="block text-sm font-semibold mt-3">Phone number
+          <span class="mt-1 flex items-center gap-2">
+            <span class="rounded-xl border border-[#e7dff3] px-3 py-3 font-bold">+91</span>
+            <input id="bk-phone" class="paw-input" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="7067XXXXXX" />
+          </span>
+        </label>
+        <p class="bk-err" id="bk-phone-err"></p>
+        <label class="mt-3 flex items-center gap-2 text-sm font-semibold"><input type="checkbox" id="bk-whatsapp" checked /> This mobile number is on WhatsApp</label>
+        <label class="mt-3 block text-sm font-semibold hidden" id="bk-wa-wrap">WhatsApp number
+          <input id="bk-whatsapp-num" class="paw-input mt-1" inputmode="numeric" maxlength="10" placeholder="10-digit number" />
+        </label>
+        <p class="bk-err" id="bk-wa-err"></p>
+        <label class="block text-sm font-semibold mt-3">Your city <span class="font-medium text-gray-400">(optional)</span>
+          <input id="bk-city" class="paw-input mt-1" placeholder="e.g. Bhopal, Indore, Delhi" />
+        </label>
+        <p class="mt-4 text-sm font-semibold">Will you require a stay in Bhopal?</p>
+        <div class="mt-2 grid grid-cols-2 gap-2">
+          <label class="rounded-xl border border-[#e7dff3] px-3 py-2 text-sm font-semibold"><input type="radio" name="bk-stay" value="yes" /> Yes, I may need help with stay</label>
+          <label class="rounded-xl border border-[#e7dff3] px-3 py-2 text-sm font-semibold"><input type="radio" name="bk-stay" value="no" checked /> No</label>
+        </div>
+        <label class="mt-3 hidden block text-sm font-semibold" id="bk-stay-days-wrap">How many days of stay? <span class="font-medium text-gray-400">(optional)</span>
+          <input id="bk-stay-days" class="paw-input mt-1" type="number" min="1" max="30" placeholder="e.g. 2" />
+        </label>
+        <label class="mt-4 flex items-center gap-2 text-sm font-semibold"><input type="checkbox" id="bk-pet" /> Are you bringing your pet?</label>
+        <div id="bk-pet-fields" class="mt-3 hidden">
+          <label class="block text-sm font-semibold">Pet's name
+            <input id="bk-pet-name" class="paw-input mt-1" maxlength="80" placeholder="e.g. Bruno" />
+          </label>
+          <p class="bk-err" id="bk-pet-name-err"></p>
+          <label class="block text-sm font-semibold mt-3">Nature of your pet
+            <select id="bk-pet-nature" class="paw-select mt-1">
+              <option value="">Choose one</option>
+              <option>Friendly</option>
+              <option>Calm</option>
+              <option>Playful</option>
+              <option>Curious</option>
+              <option>Shy</option>
+              <option>Gets overwhelmed</option>
+              <option>Reactive</option>
+              <option>Hyperactive</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <p class="bk-err" id="bk-pet-nature-err"></p>
+          <label class="block text-sm font-semibold mt-3">Describe their nature
+            <textarea id="bk-pet-desc" class="paw-area mt-1" maxlength="500" placeholder="If others, then describe"></textarea>
+          </label>
+          <p class="bk-err" id="bk-pet-desc-err"></p>
+          <label class="block text-sm font-semibold mt-3">Size
+            <select id="bk-pet-size" class="paw-select mt-1">
+              <option value="">Choose one</option>
+              <option>Small</option>
+              <option>Medium</option>
+              <option>Large</option>
+              <option>Extra large</option>
+            </select>
+          </label>
+          <p class="bk-err" id="bk-pet-size-err"></p>
+        </div>
+      </div>
+      <div id="bk-step-review" hidden>
+        <div class="bk-card">
+          <div class="flex items-center justify-between"><p class="bk-kicker" style="margin:0">Your passes</p><button type="button" class="bk-edit" data-bk-goto="1">Edit</button></div>
+          <div id="bk-review-passes" class="mt-2"></div>
+        </div>
+        <div class="bk-card">
+          <div class="flex items-center justify-between"><p class="bk-kicker" style="margin:0">Your details</p><button type="button" class="bk-edit" data-bk-goto="2">Edit</button></div>
+          <p id="bk-review-details" class="mt-2 text-sm font-semibold"></p>
+        </div>
+        <p class="bk-kicker">Have a coupon code?</p>
+        <div class="flex gap-2">
+          <input id="bk-coupon" class="paw-input" placeholder="Enter code" autocomplete="off" />
+          <button type="button" id="bk-coupon-apply" class="rounded-full bg-paw-purple px-4 font-bold text-white">Apply</button>
+        </div>
+        <p class="bk-err" id="bk-coupon-msg"></p>
+        <div class="bk-sum mt-4" id="bk-summary"></div>
+        <label class="mt-4 flex items-start gap-2 text-sm">
+          <input type="checkbox" id="bk-terms" class="mt-1" />
+          <span>I have read and agree to the <button type="button" class="font-extrabold text-paw-purple underline" id="bk-terms-open">Terms &amp; Conditions</button> for PAWSE</span>
+        </label>
+        <p class="bk-err" id="bk-pay-err"></p>
+      </div>
+      <div id="bk-step-done" hidden>
+        <p class="text-2xl font-extrabold">You're in.</p>
+        <p class="mt-2 text-sm text-gray-600">Your tickets are ready. You can look them up later with the same.</p>
+        <div id="bk-done-list" class="mt-4 space-y-2"></div>
+        <div class="mt-5 flex flex-wrap gap-2">
+          <button type="button" id="bk-download-all" class="inline-flex rounded-full bg-paw-purple px-5 py-3 font-extrabold text-white">Download all</button>
+          <button type="button" id="bk-book-more" class="inline-flex rounded-full bg-paw-lime px-5 py-3 font-extrabold text-brand-dark">Book more</button>
+          <a href="my-tickets.html" class="inline-flex rounded-full border border-[#e7dff3] px-5 py-3 font-extrabold text-paw-purple">Find my tickets</a>
+        </div>
+        <p class="bk-err mt-2" id="bk-download-err"></p>
+      </div>
+    </div>
+    <div class="bk-foot" id="bk-foot">
+      <div>
+        <p class="text-xs font-bold text-gray-500" id="bk-foot-qty">Total · 0 tickets</p>
+        <p class="text-xl font-extrabold" id="bk-foot-total">₹0</p>
+      </div>
+      <button type="button" class="bk-next" id="bk-next">Continue</button>
+    </div>
+  </dialog>
+
+  <dialog id="bk-terms-modal" class="bk-terms-modal" aria-labelledby="bk-terms-title">
+    <div class="bk-terms-head">
+      <h2 id="bk-terms-title">PAWSE - Terms &amp; Conditions</h2>
+      <p>Quick summary below. Tap <strong>Read more</strong> on any point for full details before you book.</p>
+    </div>
+    <div class="bk-terms-body" id="bk-terms-list"></div>
+    <div class="bk-terms-foot">
+      <button type="button" class="bk-terms-close" id="bk-terms-close">Close</button>
+      <button type="button" class="bk-terms-agree" id="bk-terms-agree">I agree - continue booking</button>
+    </div>
+  </dialog>
+
   <script>
     // Google Apps Script web app URL (Deploy → Web app → Anyone). See google-apps-script/PawseFormsBackend.gs
     window.PAWSE_FORMS = {
@@ -828,14 +1117,116 @@
     };
   </script>
   <script type="module">
+    (() => {
+      const canvas = document.getElementById("ticket-confetti");
+      if (!canvas) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        canvas.remove();
+        return;
+      }
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      const colors = ["#bef521", "#eeff66", "#f00281", "#ffffff", "#ff8ad4", "#c084fc"];
+      const pieces = [];
+      function burst(originY, power) {
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        for (let i = 0; i < 46; i++) {
+          const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.25;
+          const speed = power + Math.random() * 5.5;
+          pieces.push({
+            x: w / 2 + (Math.random() - 0.5) * 36,
+            y: h * originY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            g: 0.15 + Math.random() * 0.07,
+            w: 6 + Math.random() * 8,
+            h: 3.5 + Math.random() * 5,
+            rot: Math.random() * Math.PI,
+            vr: (Math.random() - 0.5) * 0.28,
+            color: colors[i % colors.length],
+            round: Math.random() < 0.28,
+          });
+        }
+      }
+      let started = 0;
+      function frame() {
+        const now = performance.now();
+        if (!started) started = now;
+        const t = (now - started) / 1000;
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (canvas.width !== Math.floor(w * dpr)) {
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        let alive = false;
+        const fade = Math.max(0, 1 - Math.max(0, t - 1.35) / 1.15);
+        for (const p of pieces) {
+          p.vy += p.g;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.992;
+          p.rot += p.vr;
+          if (p.y < h + 24 && fade > 0) alive = true;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.globalAlpha = fade;
+          ctx.fillStyle = p.color;
+          if (p.round) {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.w * 0.32, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          }
+          ctx.restore();
+        }
+        if (alive && t < 2.7) window.setTimeout(frame, 16);
+        else canvas.remove();
+      }
+      window.setTimeout(() => {
+        burst(0.42, 3.4);
+        frame();
+      }, 420);
+      window.setTimeout(() => burst(0.42, 5.2), 780);
+    })();
+
     const menuBtn = document.getElementById("menu-btn");
     const menu = document.getElementById("mobile-menu");
     menuBtn?.addEventListener("click", () => {
       const open = menu.classList.toggle("hidden") === false;
       menuBtn.setAttribute("aria-expanded", String(open));
     });
-    menu?.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => menu.classList.add("hidden"));
+    menu?.querySelectorAll("a, button").forEach((link) => {
+      link.addEventListener("click", () => {
+        menu.classList.add("hidden");
+        menuBtn?.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    const joinBtn = document.getElementById("join-btn");
+    const joinMenu = document.getElementById("join-menu");
+    const joinWrap = document.getElementById("join-wrap");
+    joinBtn?.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const open = joinMenu.classList.toggle("hidden") === false;
+      joinBtn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", (event) => {
+      if (!joinWrap || joinWrap.contains(event.target)) return;
+      joinMenu?.classList.add("hidden");
+      joinBtn?.setAttribute("aria-expanded", "false");
+    });
+    joinMenu?.querySelectorAll("[data-open-form]").forEach((item) => {
+      item.addEventListener("click", () => {
+        joinMenu.classList.add("hidden");
+        joinBtn.setAttribute("aria-expanded", "false");
+      });
     });
 
     const tabs = document.querySelectorAll("[data-form-tab]");
@@ -1504,9 +1895,37 @@
       const nav = document.querySelector("nav");
       addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 10), { passive: true });
     })();
+    // Keep the phone ticket bar fully inside the visible screen. Mobile browser
+    // chrome covers the layout-viewport bottom until the page is scrolled.
+    (() => {
+      const bar = document.querySelector(".ticket-sticky");
+      if (!bar) return;
+      const root = document.documentElement;
+      const narrow = window.matchMedia("(max-width: 1023px)");
+      const place = () => {
+        if (!narrow.matches) {
+          root.style.removeProperty("--ticket-bottom");
+          root.style.removeProperty("--float-bottom");
+          return;
+        }
+        const vv = window.visualViewport;
+        const covered = vv ? Math.max(0, window.innerHeight - vv.offsetTop - vv.height) : 0;
+        const bottom = Math.round(covered + 12);
+        root.style.setProperty("--ticket-bottom", bottom + "px");
+        const barHeight = bar.getBoundingClientRect().height || 72;
+        root.style.setProperty("--float-bottom", Math.round(bottom + barHeight + 16) + "px");
+      };
+      place();
+      addEventListener("resize", place, { passive: true });
+      window.visualViewport?.addEventListener("resize", place, { passive: true });
+      window.visualViewport?.addEventListener("scroll", place, { passive: true });
+      addEventListener("load", place);
+    })();
   </script>
   <script src="assets/js/pawse-pup.js" defer></script>
   <script src="assets/js/pawse-friends.js" defer></script>
+  <script src="assets/js/booking-config.js?v=3"></script>
+  <script src="assets/js/booking.js?v=12"></script>
 </body>
 
 </html>

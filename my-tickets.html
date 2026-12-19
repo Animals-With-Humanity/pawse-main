@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My tickets | Pawse</title>
+  <link rel="icon" href="assets/images/logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme { --font-sans: "Outfit", sans-serif; --color-paw-purple: #7a27a9; --color-paw-lime: #bef521; --color-brand-dark: #1f2937; }
+  </style>
+  <style>
+    .paw-input { width: 100%; border-radius: 14px; border: 1.5px solid #e7dff3; background: #fff; padding: 0.8rem 0.95rem; font: inherit; }
+    .paw-input:focus { outline: none; border-color: #7a27a9; box-shadow: 0 0 0 3px rgba(122,39,169,.18); }
+    .otp-digit { width: 44px; height: 52px; text-align: center; font-size: 1.35rem; font-weight: 800; border-radius: 12px; border: 1.5px solid #e7dff3; }
+    .otp-digit:focus { outline: none; border-color: #7a27a9; }
+    .method-on { background: #1f2937; color: #eeff66; }
+    button, #results a {
+      cursor: pointer;
+      transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+    }
+    button:hover:not(:disabled), #results a:hover { transform: translateY(-1px); }
+    button:active:not(:disabled), #results a:active { transform: scale(0.96); }
+    button:disabled { cursor: not-allowed; transform: none; }
+  </style>
+</head>
+<body class="bg-[#f7f2fb] text-brand-dark font-sans">
+  <header class="bg-white border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="index.html" class="font-extrabold text-xl">Pawse</a>
+      <button type="button" id="open-book" class="rounded-full bg-paw-lime px-4 py-2 font-extrabold">Book tickets</button>
+    </div>
+  </header>
+  <main class="max-w-lg mx-auto px-4 py-10">
+    <h1 class="text-4xl font-extrabold tracking-tight">My tickets</h1>
+    <p id="page-hint" class="mt-2 text-gray-600">Loading how to find your tickets…</p>
+
+    <section id="step-direct" class="mt-6 hidden rounded-[24px] bg-white p-5 shadow-sm">
+      <div class="flex gap-2" id="direct-tabs">
+        <button type="button" class="method-on rounded-full px-4 py-2 font-bold" data-direct="email">Email</button>
+        <button type="button" class="rounded-full bg-white border border-[#e7dff3] px-4 py-2 font-bold" data-direct="phone">Mobile</button>
+      </div>
+      <label class="mt-4 block text-sm font-semibold" id="direct-email-wrap">Email
+        <input id="direct-email" class="paw-input mt-1" type="email" placeholder="you@gmail.com" autocomplete="email" />
+      </label>
+      <label class="mt-4 hidden block text-sm font-semibold" id="direct-phone-wrap">Mobile
+        <input id="direct-phone" class="paw-input mt-1" inputmode="numeric" maxlength="10" placeholder="10-digit mobile" />
+      </label>
+      <p class="mt-2 text-sm font-semibold text-red-600" id="direct-err"></p>
+      <button type="button" id="find-btn" class="mt-4 w-full rounded-full bg-paw-purple py-3 font-extrabold text-white">Find my tickets</button>
+    </section>
+
+    <section id="step-contact" class="mt-6 hidden rounded-[24px] bg-white p-5 shadow-sm">
+      <div class="flex gap-2" id="otp-tabs">
+        <button type="button" class="method-on rounded-full px-4 py-2 font-bold" data-method="email">Email</button>
+        <button type="button" class="rounded-full bg-white border border-[#e7dff3] px-4 py-2 font-bold" data-method="phone">Mobile</button>
+      </div>
+      <label class="mt-4 block text-sm font-semibold" id="email-wrap">Email used while booking
+        <input id="email-search" class="paw-input mt-1" type="email" placeholder="you@gmail.com" autocomplete="email" />
+      </label>
+      <label class="mt-4 hidden block text-sm font-semibold" id="phone-wrap">Mobile used while booking
+        <input id="phone-search" class="paw-input mt-1" inputmode="numeric" maxlength="10" placeholder="10-digit mobile" />
+      </label>
+      <p class="mt-2 text-sm font-semibold text-red-600" id="search-err"></p>
+      <button type="button" id="send-otp" class="mt-4 w-full rounded-full bg-paw-purple py-3 font-extrabold text-white">Send OTP</button>
+    </section>
+
+    <section id="step-otp" class="mt-6 hidden rounded-[24px] bg-white p-5 shadow-sm">
+      <p class="text-sm text-gray-600">Code sent to <strong id="otp-to">—</strong></p>
+      <div class="mt-4 flex justify-between gap-2" id="otp-row">
+        <input class="otp-digit" maxlength="1" inputmode="numeric" aria-label="Digit 1" />
+        <input class="otp-digit" maxlength="1" inputmode="numeric" aria-label="Digit 2" />
+        <input class="otp-digit" maxlength="1" inputmode="numeric" aria-label="Digit 3" />
+        <input class="otp-digit" maxlength="1" inputmode="numeric" aria-label="Digit 4" />
+        <input class="otp-digit" maxlength="1" inputmode="numeric" aria-label="Digit 5" />
+        <input class="otp-digit" maxlength="1" inputmode="numeric" aria-label="Digit 6" />
+      </div>
+      <p class="mt-2 text-sm font-semibold text-red-600" id="otp-err"></p>
+      <button type="button" id="verify-otp" class="mt-4 w-full rounded-full bg-paw-purple py-3 font-extrabold text-white">Verify and show tickets</button>
+      <button type="button" id="resend-otp" class="mt-2 w-full rounded-full border border-[#e7dff3] py-3 font-bold" disabled>Resend code</button>
+      <button type="button" id="change-contact" class="mt-2 w-full text-sm font-bold text-paw-purple">Use a different email or mobile</button>
+    </section>
+
+    <div id="results" class="mt-6 space-y-3"></div>
+  </main>
+  <script src="assets/js/booking-config.js?v=2"></script>
+  <script src="assets/js/my-tickets.js?v=2"></script>
+</body>
+</html>

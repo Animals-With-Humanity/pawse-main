@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gate Verification - PAWSE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@400;700&display=swap"
+    rel="stylesheet" />
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="admin-page">
+
+  <div class="bg-grid"></div>
+  <div class="bg-glow bg-glow-1" style="--glow-color:rgba(255,80,50,0.06)"></div>
+
+  <!-- ── Admin Login Overlay ── -->
+  <div class="admin-login-overlay" id="admin-login">
+    <div class="admin-login-card">
+      <div class="logo" style="justify-content:center;margin-bottom:2rem">
+        <span class="logo-mark"><img class="logo-mark" src="assets/images/logo.png" alt=""></span>
+        <!-- <span class="logo-text">Animals With Humanity</span> -->
+      </div>
+      <h2 class="admin-login-title">Admin Dashboard</h2>
+      <p class="admin-login-sub">Gate verification + coupon management. Staff access only.</p>
+      <div class="field-group" style="margin-top:2rem">
+        <label class="field-label">Admin Token</label>
+        <div class="field-wrap">
+          <input type="password" id="admin-token-input" class="field-input" placeholder="Enter admin token" />
+          <div class="field-border"></div>
+        </div>
+        <span class="field-error" id="admin-login-err"></span>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Event ID</label>
+        <div class="field-wrap">
+          <input type="text" id="admin-event-input" class="field-input" placeholder="e.g. PAWSE2027" value="PAWSE2027" />
+          <div class="field-border"></div>
+        </div>
+      </div>
+      <button class="pay-btn" id="admin-login-btn" style="width:100%;margin-top:1rem">
+        <span>Access Dashboard</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ── Admin Dashboard ── -->
+  <div class="admin-dashboard hidden" id="admin-dashboard">
+
+    <header class="header">
+      <div class="header-inner">
+        <span class="logo-mark"><img class="logo-mark" src="assets/images/logo.png" alt=""></span>
+        <span class="logo-text">Animals With Humanity</span>
+        <div class="admin-header-right">
+          <span class="admin-badge">STAFF MODE</span>
+          <button class="logout-btn" id="logout-btn">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+
+      <!-- Stats -->
+      <div class="stats-bar" id="stats-bar">
+        <div class="stat-chip">
+          <div class="stat-val" id="stat-total">-</div>
+          <div class="stat-lbl">Total Tickets</div>
+        </div>
+        <div class="stat-chip">
+          <div class="stat-val green" id="stat-unused">-</div>
+          <div class="stat-lbl">Pending Entry</div>
+        </div>
+        <div class="stat-chip">
+          <div class="stat-val orange" id="stat-used">-</div>
+          <div class="stat-lbl">Checked In</div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-panel="panel-gate">🎫 Gate Verification</button>
+        <button class="admin-tab" data-panel="panel-ticket-types">🎟️ Ticket Types</button>
+        <button class="admin-tab" data-panel="panel-coupons">🏷️ Coupon Manager</button>
+        <button class="admin-tab" data-panel="panel-attendees">📋 Attendees</button>
+        <button class="admin-tab" data-panel="panel-event-settings">⚙️ Event Settings</button>
+      </div>
+
+      <!-- ════ TAB: Gate Verification ════ -->
+      <div class="admin-tab-panel active" id="panel-gate">
+        <div class="admin-layout">
+
+          <!-- Scanner -->
+          <div class="scan-panel">
+            <div class="scan-panel-header">
+              <div class="section-label">// QR SCANNER</div>
+              <button class="toggle-scanner-btn" id="toggle-scanner">Start Camera</button>
+            </div>
+            <div class="gate-day-bar" style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;margin:0 0 1rem;padding:0.85rem 1rem;background:rgba(122,39,169,0.08);border:1px solid rgba(122,39,169,0.2);border-radius:12px;">
+              <label for="gate-day-key" style="font-family:'Montserrat',sans-serif;font-size:0.78rem;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:0.06em;">Scanning for</label>
+              <select id="gate-day-key" class="field-input" style="min-width:160px;padding:0.55rem 0.75rem;font-size:0.9rem;">
+                <option value="day1">Day 1</option>
+                <option value="day2">Day 2</option>
+                <option value="day3">Day 3</option>
+              </select>
+              <span id="gate-day-hint" style="font-size:0.78rem;color:var(--text-muted);line-height:1.4;">Only tickets valid for this day will auto check in.</span>
+            </div>
+            <div class="scanner-box" id="scanner-box">
+              <div id="qr-reader"></div>
+              <div class="scanner-overlay">
+                <div class="scanner-corner tl"></div>
+                <div class="scanner-corner tr"></div>
+                <div class="scanner-corner bl"></div>
+                <div class="scanner-corner br"></div>
+                <div class="scanner-line"></div>
+              </div>
+              <p class="scanner-hint">Point camera at ticket QR code</p>
+            </div>
+            <div class="manual-entry">
+              <div class="manual-divider"><span>or enter manually</span></div>
+              <div class="manual-input-row">
+                <div class="field-wrap" style="flex:1">
+                  <input type="text" id="manual-ticket-id" class="field-input" placeholder="TKT-XXXX-XXXXXXXX"
+                    style="text-transform:uppercase;font-family:'JetBrains Mono',monospace" />
+                  <div class="field-border"></div>
+                </div>
+                <button class="verify-manual-btn" id="verify-manual-btn">Verify</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Result -->
+          <div class="result-panel">
+            <div class="section-label">// VERIFICATION RESULT</div>
+            <div class="result-idle" id="result-idle">
+              <div class="result-idle-icon">🎟️</div>
+              <p>Scan a QR code or enter a ticket ID to verify entry</p>
+            </div>
+            <div class="result-loading hidden" id="result-loading">
+              <div class="loader-ring"></div>
+              <p>Verifying ticket...</p>
+            </div>
+            <div class="result-card valid hidden" id="result-valid">
+              <div class="result-status valid-status">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                  <circle cx="14" cy="14" r="13" stroke="currentColor" stroke-width="1.5" />
+                  <path d="M8 14l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+                VALID - ENTRY ALLOWED
+              </div>
+              <div class="result-attendee">
+                <img id="result-photo" src="" alt="Attendee" class="result-photo" />
+                <div class="result-info">
+                  <div class="result-name" id="result-name">-</div>
+                  <div class="result-phone" id="result-phone">-</div>
+                  <div class="result-ticket-id" id="result-ticket-id">-</div>
+                  <div class="result-ticket-type" id="result-ticket-type">-</div>
+                  <div class="result-meta" id="result-valid-days" style="font-size:0.85rem;color:var(--text-muted);margin-top:0.2rem;font-weight:600;"></div>
+                  <div class="result-meta" id="result-city" style="font-size:0.85rem;color:var(--text-muted);margin-top:0.25rem"></div>
+                  <div class="result-meta" id="result-stay" style="font-size:0.85rem;color:var(--text-muted)"></div>
+                </div>
+              </div>
+              <div class="result-amount" id="result-amount">Paid: ₹-</div>
+              <div class="result-meta" id="result-check-ins" style="font-size:0.85rem;color:var(--text-muted);margin-top:0.35rem;font-weight:600;"></div>
+              <button class="scan-next-btn" id="scan-next-valid">Scan Next →</button>
+            </div>
+            <div class="result-card invalid hidden" id="result-invalid">
+              <div class="result-status invalid-status">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                  <circle cx="14" cy="14" r="13" stroke="currentColor" stroke-width="1.5" />
+                  <path d="M9 9l10 10M19 9L9 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                DENIED - DO NOT ALLOW ENTRY
+              </div>
+              <div class="invalid-reason" id="invalid-reason">-</div>
+              <div class="invalid-detail" id="invalid-detail"></div>
+              <div id="invalid-force-wrap" class="hidden" style="margin-top:1rem;display:flex;flex-direction:column;gap:0.65rem;">
+                <label for="force-entry-reason" style="font-size:0.78rem;font-weight:600;color:var(--text);">Override reason (required)</label>
+                <input type="text" id="force-entry-reason" class="field-input" placeholder="e.g. Staff verified guest, special access" maxlength="200" />
+                <button class="scan-next-btn" id="force-entry-btn" type="button" style="background:var(--orange);">Allow entry anyway (manual override)</button>
+              </div>
+              <button class="scan-next-btn" id="scan-next-invalid">Scan Next →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════ TAB: Ticket Types ════ -->
+      <div class="admin-tab-panel" id="panel-ticket-types">
+
+        <!-- Create / Edit Form -->
+        <div class="create-coupon-form" id="ticket-type-form-section">
+          <h3 id="tt-form-title">+ Create Ticket Type</h3>
+          <div class="form-grid">
+
+            <div class="field-group">
+              <label class="field-label">ID (slug) *</label>
+              <div class="field-wrap">
+                <input type="text" id="tt-id" class="field-input coupon-field"
+                  placeholder="e.g. early_bird (letters, numbers, underscores)" />
+                <div class="field-border"></div>
+              </div>
+              <span style="font-size:0.7rem;color:#9CA3AF">Used internally. Cannot be changed after creation.</span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Label (shown to user) *</label>
+              <div class="field-wrap">
+                <input type="text" id="tt-label" class="field-input" placeholder="e.g. Early Bird" />
+                <div class="field-border"></div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Price (₹) *</label>
+              <div class="field-wrap">
+                <input type="number" id="tt-price" class="field-input" placeholder="e.g. 199" min="0" />
+                <div class="field-border"></div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Total Capacity</label>
+              <div class="field-wrap">
+                <input type="number" id="tt-capacity" class="field-input" placeholder="Leave blank for unlimited"
+                  min="1" />
+                <div class="field-border"></div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Sort Order</label>
+              <div class="field-wrap">
+                <input type="number" id="tt-order" class="field-input" placeholder="0 = first (default)" min="0" />
+                <div class="field-border"></div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Description (optional)</label>
+              <div class="field-wrap">
+                <input type="text" id="tt-description" class="field-input"
+                  placeholder="e.g. Limited early access at a special price" />
+                <div class="field-border"></div>
+              </div>
+            </div>
+
+            <div class="field-group" style="grid-column:1/-1;">
+              <label class="field-label">Valid festival day(s) *</label>
+              <div id="tt-valid-days" style="display:flex;flex-wrap:wrap;gap:1rem 1.25rem;margin-top:0.35rem;">
+                <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;font-size:0.9rem;"><input type="checkbox" name="tt-day" value="day1" /> Day 1</label>
+                <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;font-size:0.9rem;"><input type="checkbox" name="tt-day" value="day2" /> Day 2</label>
+                <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;font-size:0.9rem;"><input type="checkbox" name="tt-day" value="day3" /> Day 3</label>
+                <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;font-size:0.9rem;"><input type="checkbox" name="tt-day" value="all" id="tt-day-all" /> All 3 days</label>
+              </div>
+              <span style="font-size:0.7rem;color:#9CA3AF;margin-top:0.35rem;display:block;">Scanners will reject this pass on other days unless an admin overrides manually.</span>
+            </div>
+
+          </div>
+          <div class="create-form-actions" style="gap:0.75rem;">
+            <button class="create-submit-btn" id="create-tt-btn">+ Create Ticket Type</button>
+            <button class="coupon-action-btn" id="cancel-tt-edit-btn" style="display:none;">✕ Cancel Edit</button>
+          </div>
+        </div>
+
+        <!-- Ticket Types List -->
+        <div class="attendee-list-section">
+          <div class="attendee-list-header">
+            <div class="section-label">// TICKET TYPES</div>
+            <button class="refresh-btn" id="refresh-tt-btn">↻ Refresh</button>
+          </div>
+          <div class="coupon-table-wrap">
+            <table class="coupon-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Label</th>
+                  <th>Price</th>
+                  <th>Sold / Capacity</th>
+                  <th>Valid days</th>
+                  <th>Description</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tt-tbody">
+                <tr>
+                  <td colspan="8" class="table-loading">Loading ticket types...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ════ TAB: Coupon Manager ════ -->
+      <div class="admin-tab-panel" id="panel-coupons">
+
+        <!-- Create Form -->
+        <div class="create-coupon-form">
+          <h3>+ Create New Coupon</h3>
+          <div class="form-grid">
+
+            <div class="field-group">
+              <label class="field-label">Coupon Code *</label>
+              <div class="field-wrap">
+                <input type="text" id="cc-code" class="field-input coupon-field"
+                  placeholder="e.g. NEXUS50 or BOGO2025" />
+                <div class="field-border"></div>
+              </div>
+            </div>
+
+            <div class="field-group" id="cc-value-group">
+              <label class="field-label">Discount Value</label>
+              <div class="field-wrap">
+                <input type="number" id="cc-value" class="field-input" placeholder="e.g. 50 for 50% or ₹50" min="0" />
+                <div class="field-border"></div>
+              </div>
+            </div>
+
+            <div class="field-group" style="grid-column:1/-1">
+              <label class="field-label">Discount Type *</label>
+              <div class="type-selector">
+                <input type="radio" name="cc-type" id="type-percent" value="percent" class="type-radio" checked />
+                <label for="type-percent" class="type-label">% Percent Off</label>
+
+                <input type="radio" name="cc-type" id="type-flat" value="flat" class="type-radio" />
+                <label for="type-flat" class="type-label">₹ Flat Discount</label>
+
+                <input type="radio" name="cc-type" id="type-free" value="free" class="type-radio" />
+                <label for="type-free" class="type-label">🆓 100% Free</label>
+
+                <input type="radio" name="cc-type" id="type-bogo" value="bogo" class="type-radio" />
+                <label for="type-bogo" class="type-label">🎉 Buy 1 Get 1</label>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Max Total Uses</label>
+              <div class="field-wrap">
+                <input type="number" id="cc-max-uses" class="field-input" placeholder="Leave blank for unlimited"
+                  min="1" />
+                <div class="field-border"></div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Minimum Order Amount (₹)</label>
+              <div class="field-wrap">
+                <input type="number" id="cc-min-amount" class="field-input" placeholder="0 = no minimum" min="0" />
+                <div class="field-border"></div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Valid Until</label>
+              <div class="field-wrap">
+                <input type="datetime-local" id="cc-valid-until" class="field-input" />
+                <div class="field-border"></div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Description (shown to user)</label>
+              <div class="field-wrap">
+                <input type="text" id="cc-description" class="field-input" placeholder="e.g. Early bird discount" />
+                <div class="field-border"></div>
+              </div>
+            </div>
+            <div class="field-group" style="grid-column:1/-1">
+              <label class="field-label">Restrict to Ticket Types</label>
+              <div id="cc-ticket-type-checkboxes"
+                style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.4rem;min-height:2rem">
+                <span style="font-size:0.78rem;color:var(--text-muted)">Loading ticket types...</span>
+              </div>
+              <span style="font-size:0.7rem;color:#9CA3AF;margin-top:0.25rem;display:block">
+                Leave all unchecked to allow for <strong>all ticket types</strong>.
+              </span>
+            </div>
+
+          </div>
+
+          <div class="create-form-actions">
+            <button class="create-submit-btn" id="create-coupon-btn">+ Create Coupon</button>
+          </div>
+        </div>
+
+        <!-- Coupon List -->
+        <div class="attendee-list-section">
+          <div class="attendee-list-header">
+            <div class="section-label">// ACTIVE COUPONS</div>
+            <button class="refresh-btn" id="refresh-coupons-btn">↻ Refresh</button>
+          </div>
+          <div class="coupon-table-wrap">
+            <table class="coupon-table">
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Type</th>
+                  <th>Value</th>
+                  <th>Used / Max</th>
+                  <th>Expires</th>
+                  <th>Description</th>
+                  <th>Ticket Types</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="coupon-tbody">
+                <tr>
+                  <td colspan="9" class="table-loading">Loading coupons...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ════ TAB: Attendees ════ -->
+      <div class="admin-tab-panel" id="panel-attendees">
+        <div class="attendee-list-section">
+          <div class="attendee-list-header">
+            <div class="section-label">// ATTENDEE LIST</div>
+            <button class="refresh-btn" id="refresh-list-btn">↻ Refresh</button>
+          </div>
+          <div class="attendee-table-wrap">
+            <table class="attendee-table">
+              <thead>
+                <tr>
+                  <th>Ticket ID</th>
+                  <th>Name</th>
+                  <th>Phone</th>
+                  <th>City</th>
+                  <th>Need stay</th>
+                  <th>Stay days</th>
+                  <th>Type</th>
+                  <th>Amount Paid</th>
+                  <th>Coupon</th>
+                  <th>Registered</th>
+                  <th>Valid for</th>
+                  <th>Check-ins</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="attendee-tbody">
+                <tr>
+                  <td colspan="15" class="table-loading">Loading attendees...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════ TAB: Event Settings ════ -->
+      <div class="admin-tab-panel" id="panel-event-settings">
+
+        <!-- Event Active Toggle -->
+        <div class="create-coupon-form" id="event-active-section">
+          <h3>🔒 Event Booking Status</h3>
+          <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:1.25rem">
+            When set to <strong>Inactive</strong>, all new ticket purchases for this event will be blocked immediately.
+            Existing tickets are not affected.
+          </p>
+          <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+            <div id="event-active-status" style="font-size:0.95rem;font-weight:600">Loading...</div>
+            <button class="create-submit-btn" id="toggle-event-active-btn" style="min-width:160px">Loading...</button>
+          </div>
+        </div>
+
+        <!-- Platform Fee Config -->
+        <div class="create-coupon-form" style="margin-top:1.5rem">
+          <h3>💳 Platform Fee Configuration</h3>
+          <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:1.25rem">
+            Set the flat platform fee (in ₹) charged per booking and the GST percentage applied on that fee.
+            Set both to <strong>0</strong> to charge no platform fee.
+          </p>
+          <div class="form-grid">
+
+            <div class="field-group" style="grid-column:1/-1">
+              <label class="field-label">Fee Type</label>
+              <div class="type-selector" style="margin-top:0.4rem">
+                <input type="radio" name="es-fee-type" id="es-fee-flat" value="flat" class="type-radio" checked />
+                <label for="es-fee-flat" class="type-label">₹ Fixed Amount</label>
+                <input type="radio" name="es-fee-type" id="es-fee-percent" value="percent" class="type-radio" />
+                <label for="es-fee-percent" class="type-label">% of Order Total</label>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" id="es-fee-label">Platform Fee (₹)</label>
+              <div class="field-wrap">
+                <input type="number" id="es-platform-fee" class="field-input" placeholder="e.g. 3" min="0"
+                  step="0.01" />
+                <div class="field-border"></div>
+              </div>
+              <span id="es-fee-hint" style="font-size:0.7rem;color:#9CA3AF">Fixed ₹ amount added to every paid booking.
+                Enter 0 for no fee.</span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">GST on Platform Fee (%)</label>
+              <div class="field-wrap">
+                <input type="number" id="es-gst-percent" class="field-input" placeholder="e.g. 18" min="0" max="100"
+                  step="0.01" />
+                <div class="field-border"></div>
+              </div>
+              <span style="font-size:0.7rem;color:#9CA3AF">GST percentage applied on the platform fee only. Enter 0 for
+                no GST.</span>
+            </div>
+
+          </div>
+          <div class="create-form-actions" style="margin-top:1rem">
+            <button class="create-submit-btn" id="save-event-config-btn">💾 Save Fee Config</button>
+          </div>
+          <div id="es-preview" style="margin-top:1rem;font-size:0.82rem;color:var(--text-muted)"></div>
+        </div>
+
+        <div class="create-coupon-form" style="margin-top:1.5rem">
+          <h3>📝 Booking Page Details</h3>
+          <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:1.25rem">
+            Shown on the public ticket page for this event id. Leave blank to keep the built-in text for the default event.
+          </p>
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label">Event name</label>
+              <div class="field-wrap">
+                <input type="text" id="ev-name" class="field-input" maxlength="120" placeholder="e.g. Navratri Nostalgia" />
+                <div class="field-border"></div>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Date and time</label>
+              <div class="field-wrap">
+                <input type="text" id="ev-date" class="field-input" maxlength="160" placeholder="e.g. 11 October 2026, 4:00–6:00 PM" />
+                <div class="field-border"></div>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Venue</label>
+              <div class="field-wrap">
+                <input type="text" id="ev-venue" class="field-input" maxlength="160" placeholder="e.g. Bansal Plaza, Bhopal" />
+                <div class="field-border"></div>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Map link</label>
+              <div class="field-wrap">
+                <input type="url" id="ev-map" class="field-input" maxlength="500" placeholder="https://maps.app.goo.gl/..." />
+                <div class="field-border"></div>
+              </div>
+            </div>
+            <div class="field-group" style="grid-column:1/-1">
+              <label class="field-label">Short description</label>
+              <div class="field-wrap">
+                <input type="text" id="ev-description" class="field-input" maxlength="500" placeholder="One line shown under the event title" />
+                <div class="field-border"></div>
+              </div>
+            </div>
+          </div>
+          <div class="create-form-actions" style="margin-top:1rem">
+            <button class="create-submit-btn" id="save-event-details-btn" type="button">Save Event Details</button>
+          </div>
+        </div>
+
+        <div class="create-coupon-form" style="margin-top:1.5rem">
+          <h3>📷 Event Photos</h3>
+          <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:1.25rem">
+            Paste the private Google Drive folder id for this event. Only people with a paid ticket can open the photos.
+            Leave unpublished until the pictures are ready.
+          </p>
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label">Gallery title</label>
+              <div class="field-wrap">
+                <input type="text" id="pg-title" class="field-input" maxlength="120" placeholder="e.g. Navratri Nostalgia" />
+                <div class="field-border"></div>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Drive folder id</label>
+              <div class="field-wrap">
+                <input type="text" id="pg-folder" class="field-input" maxlength="128" placeholder="From the folder URL" />
+                <div class="field-border"></div>
+              </div>
+            </div>
+            <div class="field-group" style="grid-column:1/-1">
+              <label class="field-label" style="display:flex;align-items:center;gap:0.5rem">
+                <input type="checkbox" id="pg-published" />
+                Published - ticket holders can view these photos
+              </label>
+            </div>
+          </div>
+          <div class="create-form-actions" style="margin-top:1rem">
+            <button class="create-submit-btn" id="save-photo-gallery-btn" type="button">Save Photo Gallery</button>
+          </div>
+          <div id="pg-status" style="margin-top:0.75rem;font-size:0.82rem;color:var(--text-muted)"></div>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+
+</html>
